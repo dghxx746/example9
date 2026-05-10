@@ -46,7 +46,10 @@ ast_node * get_ast_root()
 %token T_LAND T_LOR T_LNOT
 
 /* 控制流关键字 */
-%token T_IF T_ELSE T_WHILE T_BREAK T_CONTINUE
+%token T_IF T_ELSE T_WHILE T_FOR T_BREAK T_CONTINUE
+
+/* 自增自减 */
+%token T_INC T_DEC
 
 /* 优先级从低到高 */
 %left T_LOR
@@ -60,6 +63,7 @@ ast_node * get_ast_root()
 %type <node> CompileUnit FuncDef Block BlockItemList BlockItem Statement Expr LVal FormalParamList
 %type <node> VarDecl VarDeclExpr VarDef
 %type <node> LorExp LandExp EqExp RelExp AddExp MulExp UnaryExp PrimaryExp RealParamList
+%type <node> PostfixExp ForInit ForCond ForStep
 %type <node> DimList SubscriptList ParamDimList
 %type <type> BasicType
 
@@ -242,6 +246,20 @@ Statement : T_RETURN Expr T_SEMICOLON {
 	| T_CONTINUE T_SEMICOLON {
 			$$ = ast_node::New(ast_operator_type::AST_OP_CONTINUE);
 		}
+	/* for 语句 */
+	| T_FOR T_L_PAREN ForInit T_SEMICOLON ForCond T_SEMICOLON ForStep T_R_PAREN Statement {
+			ast_node * body = $9;
+			if (!body) {
+				body = ast_node::New(ast_operator_type::AST_OP_BLOCK);
+			}
+			// For: init/cond/step may be null; insert manually to preserve positions
+			ast_node * forNode = new ast_node(ast_operator_type::AST_OP_FOR);
+			forNode->sons.push_back($3 ? $3 : ast_node::New(ast_operator_type::AST_OP_BLOCK));
+			forNode->sons.push_back($5); /* cond may be null */
+			forNode->sons.push_back($7 ? $7 : ast_node::New(ast_operator_type::AST_OP_BLOCK));
+			forNode->sons.push_back(body);
+			$$ = forNode;
+		}
 	;
 
 /* 表达式层次：从低到高 LorExp -> LandExp -> EqExp -> RelExp -> AddExp -> MulExp -> UnaryExp -> PrimaryExp */
@@ -319,7 +337,7 @@ MulExp : UnaryExp {
 		}
 	;
 
-UnaryExp : PrimaryExp {
+UnaryExp : PostfixExp {
 			$$ = $1;
 		}
 	| T_ID T_L_PAREN T_R_PAREN {
@@ -342,6 +360,17 @@ UnaryExp : PrimaryExp {
 		}
 	| T_LNOT UnaryExp {
 			$$ = ast_node::New(ast_operator_type::AST_OP_LNOT, $2);
+		}
+	;
+
+	PostfixExp : PrimaryExp {
+			$$ = $1;
+		}
+	| LVal T_INC {
+			$$ = ast_node::New(ast_operator_type::AST_OP_INC, $1);
+		}
+	| LVal T_DEC {
+			$$ = ast_node::New(ast_operator_type::AST_OP_DEC, $1);
 		}
 	;
 
@@ -444,6 +473,39 @@ ParamDimList : T_L_BRACKET T_R_BRACKET {
 		}
 	| ParamDimList T_L_BRACKET Expr T_R_BRACKET {
 			$$ = $1->insert_son_node($3);
+		}
+	;
+
+	ForInit : /* empty */ {
+			$$ = nullptr;
+		}
+	| VarDeclExpr {
+			$$ = $1;
+		}
+	| LVal T_ASSIGN Expr {
+			$$ = ast_node::New(ast_operator_type::AST_OP_ASSIGN, $1, $3);
+		}
+	;
+
+	ForCond : /* empty */ {
+			$$ = nullptr;
+		}
+	| Expr {
+			$$ = $1;
+		}
+	;
+
+	ForStep : /* empty */ {
+			$$ = nullptr;
+		}
+	| LVal T_ASSIGN Expr {
+			$$ = ast_node::New(ast_operator_type::AST_OP_ASSIGN, $1, $3);
+		}
+	| LVal T_INC {
+			$$ = ast_node::New(ast_operator_type::AST_OP_INC, $1);
+		}
+	| LVal T_DEC {
+			$$ = ast_node::New(ast_operator_type::AST_OP_DEC, $1);
 		}
 	;
 

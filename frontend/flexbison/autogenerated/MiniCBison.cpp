@@ -149,35 +149,42 @@ enum yysymbol_kind_t
   YYSYMBOL_T_IF = 31,                      /* T_IF  */
   YYSYMBOL_T_ELSE = 32,                    /* T_ELSE  */
   YYSYMBOL_T_WHILE = 33,                   /* T_WHILE  */
-  YYSYMBOL_T_BREAK = 34,                   /* T_BREAK  */
-  YYSYMBOL_T_CONTINUE = 35,                /* T_CONTINUE  */
-  YYSYMBOL_UNARY_MINUS = 36,               /* UNARY_MINUS  */
-  YYSYMBOL_YYACCEPT = 37,                  /* $accept  */
-  YYSYMBOL_CompileUnit = 38,               /* CompileUnit  */
-  YYSYMBOL_FuncDef = 39,                   /* FuncDef  */
-  YYSYMBOL_Block = 40,                     /* Block  */
-  YYSYMBOL_BlockItemList = 41,             /* BlockItemList  */
-  YYSYMBOL_BlockItem = 42,                 /* BlockItem  */
-  YYSYMBOL_VarDecl = 43,                   /* VarDecl  */
-  YYSYMBOL_VarDeclExpr = 44,               /* VarDeclExpr  */
-  YYSYMBOL_VarDef = 45,                    /* VarDef  */
-  YYSYMBOL_DimList = 46,                   /* DimList  */
-  YYSYMBOL_BasicType = 47,                 /* BasicType  */
-  YYSYMBOL_Statement = 48,                 /* Statement  */
-  YYSYMBOL_Expr = 49,                      /* Expr  */
-  YYSYMBOL_LorExp = 50,                    /* LorExp  */
-  YYSYMBOL_LandExp = 51,                   /* LandExp  */
-  YYSYMBOL_EqExp = 52,                     /* EqExp  */
-  YYSYMBOL_RelExp = 53,                    /* RelExp  */
-  YYSYMBOL_AddExp = 54,                    /* AddExp  */
-  YYSYMBOL_MulExp = 55,                    /* MulExp  */
-  YYSYMBOL_UnaryExp = 56,                  /* UnaryExp  */
-  YYSYMBOL_PrimaryExp = 57,                /* PrimaryExp  */
-  YYSYMBOL_RealParamList = 58,             /* RealParamList  */
-  YYSYMBOL_FormalParamList = 59,           /* FormalParamList  */
-  YYSYMBOL_LVal = 60,                      /* LVal  */
-  YYSYMBOL_SubscriptList = 61,             /* SubscriptList  */
-  YYSYMBOL_ParamDimList = 62               /* ParamDimList  */
+  YYSYMBOL_T_FOR = 34,                     /* T_FOR  */
+  YYSYMBOL_T_BREAK = 35,                   /* T_BREAK  */
+  YYSYMBOL_T_CONTINUE = 36,                /* T_CONTINUE  */
+  YYSYMBOL_T_INC = 37,                     /* T_INC  */
+  YYSYMBOL_T_DEC = 38,                     /* T_DEC  */
+  YYSYMBOL_UNARY_MINUS = 39,               /* UNARY_MINUS  */
+  YYSYMBOL_YYACCEPT = 40,                  /* $accept  */
+  YYSYMBOL_CompileUnit = 41,               /* CompileUnit  */
+  YYSYMBOL_FuncDef = 42,                   /* FuncDef  */
+  YYSYMBOL_Block = 43,                     /* Block  */
+  YYSYMBOL_BlockItemList = 44,             /* BlockItemList  */
+  YYSYMBOL_BlockItem = 45,                 /* BlockItem  */
+  YYSYMBOL_VarDecl = 46,                   /* VarDecl  */
+  YYSYMBOL_VarDeclExpr = 47,               /* VarDeclExpr  */
+  YYSYMBOL_VarDef = 48,                    /* VarDef  */
+  YYSYMBOL_DimList = 49,                   /* DimList  */
+  YYSYMBOL_BasicType = 50,                 /* BasicType  */
+  YYSYMBOL_Statement = 51,                 /* Statement  */
+  YYSYMBOL_Expr = 52,                      /* Expr  */
+  YYSYMBOL_LorExp = 53,                    /* LorExp  */
+  YYSYMBOL_LandExp = 54,                   /* LandExp  */
+  YYSYMBOL_EqExp = 55,                     /* EqExp  */
+  YYSYMBOL_RelExp = 56,                    /* RelExp  */
+  YYSYMBOL_AddExp = 57,                    /* AddExp  */
+  YYSYMBOL_MulExp = 58,                    /* MulExp  */
+  YYSYMBOL_UnaryExp = 59,                  /* UnaryExp  */
+  YYSYMBOL_PostfixExp = 60,                /* PostfixExp  */
+  YYSYMBOL_PrimaryExp = 61,                /* PrimaryExp  */
+  YYSYMBOL_RealParamList = 62,             /* RealParamList  */
+  YYSYMBOL_FormalParamList = 63,           /* FormalParamList  */
+  YYSYMBOL_LVal = 64,                      /* LVal  */
+  YYSYMBOL_SubscriptList = 65,             /* SubscriptList  */
+  YYSYMBOL_ParamDimList = 66,              /* ParamDimList  */
+  YYSYMBOL_ForInit = 67,                   /* ForInit  */
+  YYSYMBOL_ForCond = 68,                   /* ForCond  */
+  YYSYMBOL_ForStep = 69                    /* ForStep  */
 };
 typedef enum yysymbol_kind_t yysymbol_kind_t;
 
@@ -505,19 +512,19 @@ union yyalloc
 /* YYFINAL -- State number of the termination state.  */
 #define YYFINAL  8
 /* YYLAST -- Last index in YYTABLE.  */
-#define YYLAST   175
+#define YYLAST   209
 
 /* YYNTOKENS -- Number of terminals.  */
-#define YYNTOKENS  37
+#define YYNTOKENS  40
 /* YYNNTS -- Number of nonterminals.  */
-#define YYNNTS  26
+#define YYNNTS  30
 /* YYNRULES -- Number of rules.  */
-#define YYNRULES  75
+#define YYNRULES  88
 /* YYNSTATES -- Number of states.  */
-#define YYNSTATES  142
+#define YYNSTATES  165
 
 /* YYMAXUTOK -- Last valid token kind.  */
-#define YYMAXUTOK   291
+#define YYMAXUTOK   294
 
 
 /* YYTRANSLATE(TOKEN-NUM) -- Symbol number corresponding to TOKEN-NUM
@@ -560,21 +567,22 @@ static const yytype_int8 yytranslate[] =
        5,     6,     7,     8,     9,    10,    11,    12,    13,    14,
       15,    16,    17,    18,    19,    20,    21,    22,    23,    24,
       25,    26,    27,    28,    29,    30,    31,    32,    33,    34,
-      35,    36
+      35,    36,    37,    38,    39
 };
 
 #if YYDEBUG
 /* YYRLINE[YYN] -- Source line where rule number YYN was defined.  */
 static const yytype_int16 yyrline[] =
 {
-       0,    68,    68,    72,    76,    79,    84,    91,   100,   103,
-     108,   111,   116,   119,   124,   129,   135,   143,   147,   152,
-     164,   167,   172,   175,   180,   183,   186,   189,   192,   196,
-     210,   227,   238,   242,   248,   253,   256,   261,   264,   269,
-     272,   275,   280,   283,   286,   289,   292,   297,   300,   303,
-     308,   311,   314,   317,   322,   325,   331,   337,   340,   343,
-     348,   351,   354,   359,   362,   367,   374,   392,   399,   419,
-     423,   430,   433,   438,   442,   445
+       0,    72,    72,    76,    80,    83,    88,    95,   104,   107,
+     112,   115,   120,   123,   128,   133,   139,   147,   151,   156,
+     168,   171,   176,   179,   184,   187,   190,   193,   196,   200,
+     214,   231,   242,   246,   250,   266,   271,   274,   279,   282,
+     287,   290,   293,   298,   301,   304,   307,   310,   315,   318,
+     321,   326,   329,   332,   335,   340,   343,   349,   355,   358,
+     361,   366,   369,   372,   377,   380,   383,   388,   391,   396,
+     403,   421,   428,   448,   452,   459,   462,   467,   471,   474,
+     479,   482,   485,   490,   493,   498,   501,   504,   507
 };
 #endif
 
@@ -595,12 +603,13 @@ static const char *const yytname[] =
   "T_L_BRACE", "T_R_BRACE", "T_L_BRACKET", "T_R_BRACKET", "T_COMMA",
   "T_ASSIGN", "T_SUB", "T_ADD", "T_MUL", "T_DIV", "T_MOD", "T_LT", "T_GT",
   "T_LE", "T_GE", "T_EQ", "T_NE", "T_LAND", "T_LOR", "T_LNOT", "T_IF",
-  "T_ELSE", "T_WHILE", "T_BREAK", "T_CONTINUE", "UNARY_MINUS", "$accept",
-  "CompileUnit", "FuncDef", "Block", "BlockItemList", "BlockItem",
-  "VarDecl", "VarDeclExpr", "VarDef", "DimList", "BasicType", "Statement",
-  "Expr", "LorExp", "LandExp", "EqExp", "RelExp", "AddExp", "MulExp",
-  "UnaryExp", "PrimaryExp", "RealParamList", "FormalParamList", "LVal",
-  "SubscriptList", "ParamDimList", YY_NULLPTR
+  "T_ELSE", "T_WHILE", "T_FOR", "T_BREAK", "T_CONTINUE", "T_INC", "T_DEC",
+  "UNARY_MINUS", "$accept", "CompileUnit", "FuncDef", "Block",
+  "BlockItemList", "BlockItem", "VarDecl", "VarDeclExpr", "VarDef",
+  "DimList", "BasicType", "Statement", "Expr", "LorExp", "LandExp",
+  "EqExp", "RelExp", "AddExp", "MulExp", "UnaryExp", "PostfixExp",
+  "PrimaryExp", "RealParamList", "FormalParamList", "LVal",
+  "SubscriptList", "ParamDimList", "ForInit", "ForCond", "ForStep", YY_NULLPTR
 };
 
 static const char *
@@ -610,7 +619,7 @@ yysymbol_name (yysymbol_kind_t yysymbol)
 }
 #endif
 
-#define YYPACT_NINF (-71)
+#define YYPACT_NINF (-76)
 
 #define yypact_value_is_default(Yyn) \
   ((Yyn) == YYPACT_NINF)
@@ -624,21 +633,23 @@ yysymbol_name (yysymbol_kind_t yysymbol)
    STATE-NUM.  */
 static const yytype_int16 yypact[] =
 {
-      92,   -71,   -71,    34,   -71,   -71,    -1,    27,   -71,   -71,
-     -71,   -71,    42,    36,   -71,    56,   -71,    66,    18,    18,
-      62,     2,    78,     0,   -71,     7,    18,    18,    18,    18,
-      26,    31,    65,    76,    64,   100,    58,   -71,   -71,   -71,
-     -71,    18,    50,   -71,    77,     2,    92,     8,    18,    83,
-     121,   -71,   -71,   -71,   -71,    18,    18,    18,    18,    18,
-      18,    18,    18,    18,    18,    18,    18,    18,    98,    18,
-     -71,   -71,   125,   131,   137,   141,   -71,   102,   -71,   -71,
-      42,   -71,   142,   138,   112,   143,   -71,   147,   -71,   -71,
-       9,   144,    18,   -71,    65,    76,    64,    64,   100,   100,
-     100,   100,    58,    58,   -71,   -71,   -71,   -71,   149,    18,
-      18,   -71,   -71,   -71,   -71,   -71,    18,   -71,   145,    18,
-      77,   -71,    18,   -71,   146,   -71,   151,   152,   155,   -71,
-     150,   143,   -71,   -71,   135,   135,   -71,   -71,   123,   -71,
-     135,   -71
+      83,   -76,   -76,    10,   -76,   -76,    40,     5,   -76,   -76,
+     -76,   -76,    14,     7,   -76,    58,   -76,    51,    82,    82,
+      12,    18,    41,    11,   -76,    -6,    82,    82,    82,    82,
+      39,    28,    47,    75,    95,    96,   130,   -76,   -76,   -76,
+      88,   -76,    82,    29,   -76,    79,    18,    83,    63,    82,
+      94,   132,   -76,   -76,   -76,   -76,    82,    82,    82,    82,
+      82,    82,    82,    82,    82,    82,    82,    82,    82,   -76,
+     -76,   122,    82,   -76,   -76,   143,   146,   149,   157,   159,
+     -76,   126,   -76,   -76,    14,   -76,   162,   -10,    80,   161,
+     -76,   168,   -76,   -76,    67,   165,    82,   -76,    47,    75,
+      95,    95,    96,    96,    96,    96,   130,   130,   -76,   -76,
+     -76,   -76,   167,    82,    82,   117,   -76,   -76,   -76,   -76,
+     -76,    82,   -76,   166,    82,    79,   -76,    82,   -76,   169,
+     -76,   163,   171,   172,   173,   170,   174,   176,   -76,   175,
+     161,   -76,   -76,   160,   160,    82,    82,   -76,   -76,   144,
+     -76,   -76,   -76,   179,   160,   188,   -76,     6,   187,    82,
+     -76,   -76,   160,   -76,   -76
 };
 
 /* YYDEFACT[STATE-NUM] -- Default reduction number in state STATE-NUM.
@@ -648,35 +659,37 @@ static const yytype_int8 yydefact[] =
 {
        0,    22,    23,     0,     2,     3,     0,     0,     1,     4,
        5,    14,     0,    17,    15,    17,    16,     0,     0,     0,
-      19,     0,     0,     0,    61,    69,     0,     0,     0,     0,
-       0,    34,    35,    37,    39,    42,    47,    50,    54,    62,
-      18,     0,     0,     6,    65,     0,     0,     0,     0,    70,
-       0,    58,    57,    59,    20,     0,     0,     0,     0,     0,
-       0,     0,     0,     0,     0,     0,     0,     0,     0,     0,
-      28,     8,     0,     0,     0,     0,    26,     0,    10,    13,
-       0,    12,     0,    62,     0,    66,     7,     0,    55,    63,
-       0,     0,     0,    60,    36,    38,    40,    41,    43,    44,
-      45,    46,    49,    48,    51,    52,    53,    21,     0,     0,
-       0,    32,    33,     9,    11,    27,     0,    73,     0,     0,
-      67,    56,     0,    71,     0,    24,     0,     0,     0,    74,
-       0,    68,    64,    72,     0,     0,    25,    75,    29,    31,
-       0,    30
+      19,     0,     0,     0,    65,    73,     0,     0,     0,     0,
+       0,    35,    36,    38,    40,    43,    48,    51,    55,    61,
+      66,    18,     0,     0,     6,    69,     0,     0,     0,     0,
+      74,     0,    59,    58,    60,    20,     0,     0,     0,     0,
+       0,     0,     0,     0,     0,     0,     0,     0,     0,    62,
+      63,     0,     0,    28,     8,     0,     0,     0,     0,     0,
+      26,     0,    10,    13,     0,    12,     0,    66,     0,    70,
+       7,     0,    56,    67,     0,     0,     0,    64,    37,    39,
+      41,    42,    44,    45,    46,    47,    50,    49,    52,    53,
+      54,    21,     0,     0,     0,    80,    32,    33,     9,    11,
+      27,     0,    77,     0,     0,    71,    57,     0,    75,     0,
+      24,     0,     0,    73,    81,     0,     0,     0,    78,     0,
+      72,    68,    76,     0,     0,     0,    83,    25,    79,    29,
+      31,    82,    84,     0,     0,    85,    30,     0,     0,     0,
+      87,    88,     0,    86,    34
 };
 
 /* YYPGOTO[NTERM-NUM].  */
 static const yytype_int16 yypgoto[] =
 {
-     -71,   -71,   164,   -12,   -71,    94,    47,   -71,   160,   -71,
-     -14,   -70,   -18,   -71,   118,   119,    70,    63,    84,   -23,
-     -71,   -71,   -71,   -40,   -71,    54
+     -76,   -76,   195,    -7,   -76,   118,   108,    86,   190,   -76,
+       2,   -75,   -18,   -76,   147,   148,    81,    85,    89,   -16,
+     -76,   -76,   -76,   -76,   -39,   -76,    84,   -76,   -76,   -76
 };
 
 /* YYDEFGOTO[NTERM-NUM].  */
-static const yytype_int8 yydefgoto[] =
+static const yytype_uint8 yydefgoto[] =
 {
-       0,     3,     4,    76,    77,    78,    79,     6,    14,    20,
-       7,    81,    82,    31,    32,    33,    34,    35,    36,    37,
-      38,    90,    23,    39,    49,    85
+       0,     3,     4,    80,    81,    82,    83,     6,    14,    20,
+      84,    85,    86,    31,    32,    33,    34,    35,    36,    37,
+      38,    39,    94,    23,    40,    50,    89,   136,   153,   158
 };
 
 /* YYTABLE[YYPACT[STATE-NUM]] -- What to do in state STATE-NUM.  If
@@ -684,80 +697,89 @@ static const yytype_int8 yydefgoto[] =
    number is the opposite.  If YYTABLE_NINF, syntax error.  */
 static const yytype_uint8 yytable[] =
 {
-      30,    40,    83,    22,    51,    52,    53,    11,    50,    43,
-      45,    24,    25,    42,    12,    46,    47,    26,    88,   121,
-      48,    24,    25,    68,   122,    27,    28,    26,    80,    89,
-      91,    13,    87,    86,     8,    27,    28,    83,    29,     1,
-      54,     2,   104,   105,   106,    17,    15,     5,    29,    18,
-      10,   108,    19,    24,    25,     1,    69,     2,    70,    26,
-      55,    42,    71,    80,   138,   139,   118,    27,    28,    18,
-     141,     1,    19,     2,   124,    41,    21,    65,    66,    67,
-      29,    72,    44,    73,    74,    75,    59,    60,    61,    62,
-      84,   126,   127,    56,    83,    83,    92,     1,   128,     2,
-      83,   130,    57,    58,   132,    24,    25,     1,    69,     2,
-      70,    26,   107,    42,   113,    24,    25,    63,    64,    27,
-      28,    26,    98,    99,   100,   101,   117,    96,    97,    27,
-      28,    93,    29,    72,   109,    73,    74,    75,    24,    25,
-     110,    69,    29,    70,    26,   111,    42,   102,   103,   112,
-     115,   120,    27,    28,   116,   140,   119,   125,   123,   129,
-     133,   134,   135,   136,   137,    29,    72,     9,    73,    74,
-      75,   114,    16,    94,   131,    95
+      30,    41,     7,    48,    87,     7,   121,    49,    51,    13,
+       8,    52,    53,    54,    44,     1,    17,     2,    15,    22,
+      18,    46,   159,    19,    71,    42,    47,    69,    70,    43,
+      93,    95,    24,    25,     1,    72,     2,    73,    26,    90,
+      43,    74,    87,   160,   161,    45,    27,    28,    11,    91,
+     108,   109,   110,    55,   112,    12,     1,    56,     2,    29,
+      75,    21,    76,    77,    78,    79,    24,    25,   149,   150,
+     123,    18,    26,    92,    19,    57,   135,   126,   129,   156,
+      27,    28,   127,    24,    25,    24,    25,   164,     1,    26,
+       2,    26,    88,    29,   122,   131,   132,    27,    28,    27,
+      28,    58,    59,   137,    87,    87,   139,    96,     5,   141,
+      29,    10,    29,    64,    65,    87,   157,    60,    61,    62,
+      63,   133,     1,    87,     2,    69,    70,   151,   152,    24,
+      25,     1,    72,     2,    73,    26,   111,    43,   118,   100,
+     101,   163,    97,    27,    28,   102,   103,   104,   105,    66,
+      67,    68,   113,   106,   107,   114,    29,    75,   115,    76,
+      77,    78,    79,    24,    25,   116,    72,   117,    73,    26,
+     120,    43,   125,   143,   124,   130,   154,    27,    28,   128,
+     138,   144,   146,   142,   147,    49,   145,   155,    12,   148,
+      29,    75,   133,    76,    77,    78,    79,   162,     9,   119,
+       0,   134,    16,    98,     0,    99,     0,     0,     0,   140
 };
 
-static const yytype_uint8 yycheck[] =
+static const yytype_int16 yycheck[] =
 {
-      18,    19,    42,    17,    27,    28,    29,     8,    26,    21,
-      10,     3,     4,    11,    15,    15,     9,     9,    10,    10,
-      13,     3,     4,    41,    15,    17,    18,     9,    42,    47,
-      48,     4,    46,    45,     0,    17,    18,    77,    30,     5,
-      14,     7,    65,    66,    67,     9,     4,     0,    30,    13,
-       3,    69,    16,     3,     4,     5,     6,     7,     8,     9,
-      29,    11,    12,    77,   134,   135,    84,    17,    18,    13,
-     140,     5,    16,     7,    92,    13,    10,    19,    20,    21,
-      30,    31,     4,    33,    34,    35,    22,    23,    24,    25,
-      13,   109,   110,    28,   134,   135,    13,     5,   116,     7,
-     140,   119,    26,    27,   122,     3,     4,     5,     6,     7,
-       8,     9,    14,    11,    12,     3,     4,    17,    18,    17,
-      18,     9,    59,    60,    61,    62,    14,    57,    58,    17,
-      18,    10,    30,    31,     9,    33,    34,    35,     3,     4,
-       9,     6,    30,     8,     9,     8,    11,    63,    64,     8,
-       8,     4,    17,    18,    16,    32,    13,     8,    14,    14,
-      14,    10,    10,     8,    14,    30,    31,     3,    33,    34,
-      35,    77,    12,    55,   120,    56
+      18,    19,     0,     9,    43,     3,    16,    13,    26,     4,
+       0,    27,    28,    29,    21,     5,     9,     7,     4,    17,
+      13,    10,    16,    16,    42,    13,    15,    37,    38,    11,
+      48,    49,     3,     4,     5,     6,     7,     8,     9,    46,
+      11,    12,    81,    37,    38,     4,    17,    18,     8,    47,
+      66,    67,    68,    14,    72,    15,     5,    29,     7,    30,
+      31,    10,    33,    34,    35,    36,     3,     4,   143,   144,
+      88,    13,     9,    10,    16,    28,   115,    10,    96,   154,
+      17,    18,    15,     3,     4,     3,     4,   162,     5,     9,
+       7,     9,    13,    30,    14,   113,   114,    17,    18,    17,
+      18,    26,    27,   121,   143,   144,   124,    13,     0,   127,
+      30,     3,    30,    17,    18,   154,   155,    22,    23,    24,
+      25,     4,     5,   162,     7,    37,    38,   145,   146,     3,
+       4,     5,     6,     7,     8,     9,    14,    11,    12,    58,
+      59,   159,    10,    17,    18,    60,    61,    62,    63,    19,
+      20,    21,     9,    64,    65,     9,    30,    31,     9,    33,
+      34,    35,    36,     3,     4,     8,     6,     8,     8,     9,
+       8,    11,     4,    10,    13,     8,    32,    17,    18,    14,
+      14,    10,     8,    14,     8,    13,    16,     8,    15,    14,
+      30,    31,     4,    33,    34,    35,    36,    10,     3,    81,
+      -1,   115,    12,    56,    -1,    57,    -1,    -1,    -1,   125
 };
 
 /* YYSTOS[STATE-NUM] -- The symbol kind of the accessing symbol of
    state STATE-NUM.  */
 static const yytype_int8 yystos[] =
 {
-       0,     5,     7,    38,    39,    43,    44,    47,     0,    39,
-      43,     8,    15,     4,    45,     4,    45,     9,    13,    16,
-      46,    10,    47,    59,     3,     4,     9,    17,    18,    30,
-      49,    50,    51,    52,    53,    54,    55,    56,    57,    60,
-      49,    13,    11,    40,     4,    10,    15,     9,    13,    61,
-      49,    56,    56,    56,    14,    29,    28,    26,    27,    22,
-      23,    24,    25,    17,    18,    19,    20,    21,    49,     6,
-       8,    12,    31,    33,    34,    35,    40,    41,    42,    43,
-      47,    48,    49,    60,    13,    62,    40,    47,    10,    49,
-      58,    49,    13,    10,    51,    52,    53,    53,    54,    54,
-      54,    54,    55,    55,    56,    56,    56,    14,    49,     9,
-       9,     8,     8,    12,    42,     8,    16,    14,    49,    13,
-       4,    10,    15,    14,    49,     8,    49,    49,    49,    14,
-      49,    62,    49,    14,    10,    10,     8,    14,    48,    48,
-      32,    48
+       0,     5,     7,    41,    42,    46,    47,    50,     0,    42,
+      46,     8,    15,     4,    48,     4,    48,     9,    13,    16,
+      49,    10,    50,    63,     3,     4,     9,    17,    18,    30,
+      52,    53,    54,    55,    56,    57,    58,    59,    60,    61,
+      64,    52,    13,    11,    43,     4,    10,    15,     9,    13,
+      65,    52,    59,    59,    59,    14,    29,    28,    26,    27,
+      22,    23,    24,    25,    17,    18,    19,    20,    21,    37,
+      38,    52,     6,     8,    12,    31,    33,    34,    35,    36,
+      43,    44,    45,    46,    50,    51,    52,    64,    13,    66,
+      43,    50,    10,    52,    62,    52,    13,    10,    54,    55,
+      56,    56,    57,    57,    57,    57,    58,    58,    59,    59,
+      59,    14,    52,     9,     9,     9,     8,     8,    12,    45,
+       8,    16,    14,    52,    13,     4,    10,    15,    14,    52,
+       8,    52,    52,     4,    47,    64,    67,    52,    14,    52,
+      66,    52,    14,    10,    10,    16,     8,     8,    14,    51,
+      51,    52,    52,    68,    32,     8,    51,    64,    69,    16,
+      37,    38,    10,    52,    51
 };
 
 /* YYR1[RULE-NUM] -- Symbol kind of the left-hand side of rule RULE-NUM.  */
 static const yytype_int8 yyr1[] =
 {
-       0,    37,    38,    38,    38,    38,    39,    39,    40,    40,
-      41,    41,    42,    42,    43,    44,    44,    45,    45,    45,
-      46,    46,    47,    47,    48,    48,    48,    48,    48,    48,
-      48,    48,    48,    48,    49,    50,    50,    51,    51,    52,
-      52,    52,    53,    53,    53,    53,    53,    54,    54,    54,
-      55,    55,    55,    55,    56,    56,    56,    56,    56,    56,
-      57,    57,    57,    58,    58,    59,    59,    59,    59,    60,
-      60,    61,    61,    62,    62,    62
+       0,    40,    41,    41,    41,    41,    42,    42,    43,    43,
+      44,    44,    45,    45,    46,    47,    47,    48,    48,    48,
+      49,    49,    50,    50,    51,    51,    51,    51,    51,    51,
+      51,    51,    51,    51,    51,    52,    53,    53,    54,    54,
+      55,    55,    55,    56,    56,    56,    56,    56,    57,    57,
+      57,    58,    58,    58,    58,    59,    59,    59,    59,    59,
+      59,    60,    60,    60,    61,    61,    61,    62,    62,    63,
+      63,    63,    63,    64,    64,    65,    65,    66,    66,    66,
+      67,    67,    67,    68,    68,    69,    69,    69,    69
 };
 
 /* YYR2[RULE-NUM] -- Number of symbols on the right-hand side of rule RULE-NUM.  */
@@ -766,11 +788,12 @@ static const yytype_int8 yyr2[] =
        0,     2,     1,     1,     2,     2,     5,     6,     2,     3,
        1,     2,     1,     1,     2,     2,     3,     1,     3,     2,
        3,     4,     1,     1,     3,     4,     1,     2,     1,     5,
-       7,     5,     2,     2,     1,     1,     3,     1,     3,     1,
-       3,     3,     1,     3,     3,     3,     3,     1,     3,     3,
-       1,     3,     3,     3,     1,     3,     4,     2,     2,     2,
-       3,     1,     1,     1,     3,     2,     3,     4,     5,     1,
-       2,     3,     4,     2,     3,     4
+       7,     5,     2,     2,     9,     1,     1,     3,     1,     3,
+       1,     3,     3,     1,     3,     3,     3,     3,     1,     3,
+       3,     1,     3,     3,     3,     1,     3,     4,     2,     2,
+       2,     1,     2,     2,     3,     1,     1,     1,     3,     2,
+       3,     4,     5,     1,     2,     3,     4,     2,     3,     4,
+       0,     1,     3,     0,     1,     0,     3,     2,     2
 };
 
 
@@ -1234,41 +1257,41 @@ yyreduce:
   switch (yyn)
     {
   case 2: /* CompileUnit: FuncDef  */
-#line 68 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 72 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                       {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_COMPILE_UNIT, (yyvsp[0].node));
 			ast_root = (yyval.node);
 		}
-#line 1243 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1266 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 3: /* CompileUnit: VarDecl  */
-#line 72 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 76 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                   {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_COMPILE_UNIT, (yyvsp[0].node));
 			ast_root = (yyval.node);
 		}
-#line 1252 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1275 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 4: /* CompileUnit: CompileUnit FuncDef  */
-#line 76 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 80 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                               {
 			(yyval.node) = (yyvsp[-1].node)->insert_son_node((yyvsp[0].node));
 		}
-#line 1260 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1283 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 5: /* CompileUnit: CompileUnit VarDecl  */
-#line 79 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 83 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                               {
 			(yyval.node) = (yyvsp[-1].node)->insert_son_node((yyvsp[0].node));
 		}
-#line 1268 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1291 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 6: /* FuncDef: BasicType T_ID T_L_PAREN T_R_PAREN Block  */
-#line 84 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 88 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                                     {
 			type_attr funcReturnType = (yyvsp[-4].type);
 			var_id_attr funcId = (yyvsp[-3].var_id);
@@ -1276,11 +1299,11 @@ yyreduce:
 			ast_node * formalParamsNode = nullptr;
 			(yyval.node) = ast_node::create_func_def(funcReturnType, funcId, blockNode, formalParamsNode);
 		}
-#line 1280 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1303 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 7: /* FuncDef: BasicType T_ID T_L_PAREN FormalParamList T_R_PAREN Block  */
-#line 91 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 95 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                                                    {
 			type_attr funcReturnType = (yyvsp[-5].type);
 			var_id_attr funcId = (yyvsp[-4].var_id);
@@ -1288,108 +1311,108 @@ yyreduce:
 			ast_node * blockNode = (yyvsp[0].node);
 			(yyval.node) = ast_node::create_func_def(funcReturnType, funcId, blockNode, formalParamsNode);
 		}
-#line 1292 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1315 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 8: /* Block: T_L_BRACE T_R_BRACE  */
-#line 100 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 104 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                             {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_BLOCK);
 		}
-#line 1300 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1323 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 9: /* Block: T_L_BRACE BlockItemList T_R_BRACE  */
-#line 103 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 107 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                             {
 			(yyval.node) = (yyvsp[-1].node);
 		}
-#line 1308 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1331 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 10: /* BlockItemList: BlockItem  */
-#line 108 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 112 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                           {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_BLOCK, (yyvsp[0].node));
 		}
-#line 1316 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1339 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 11: /* BlockItemList: BlockItemList BlockItem  */
-#line 111 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 115 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                   {
 			(yyval.node) = (yyvsp[-1].node)->insert_son_node((yyvsp[0].node));
 		}
-#line 1324 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1347 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 12: /* BlockItem: Statement  */
-#line 116 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 120 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                        {
 			(yyval.node) = (yyvsp[0].node);
 		}
-#line 1332 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1355 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 13: /* BlockItem: VarDecl  */
-#line 119 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 123 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                   {
 			(yyval.node) = (yyvsp[0].node);
 		}
-#line 1340 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1363 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 14: /* VarDecl: VarDeclExpr T_SEMICOLON  */
-#line 124 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 128 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                   {
 			(yyval.node) = (yyvsp[-1].node);
 		}
-#line 1348 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1371 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 15: /* VarDeclExpr: BasicType VarDef  */
-#line 129 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 133 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                               {
 			ast_node * type_node = ast_node::create_type_node((yyvsp[-1].type));
 			ast_node * decl_node = ast_node::New(ast_operator_type::AST_OP_VAR_DECL, type_node, (yyvsp[0].node));
 			decl_node->type = type_node->type;
 			(yyval.node) = ast_node::create_var_decl_stmt_node(decl_node);
 		}
-#line 1359 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1382 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 16: /* VarDeclExpr: VarDeclExpr T_COMMA VarDef  */
-#line 135 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 139 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                      {
 			ast_node * type_node = ast_node::New((yyvsp[-2].node)->sons[0]->sons[0]->type);
 			ast_node * decl_node = ast_node::New(ast_operator_type::AST_OP_VAR_DECL, type_node, (yyvsp[0].node));
 			decl_node->type = type_node->type;
 			(yyval.node) = (yyvsp[-2].node)->insert_son_node(decl_node);
 		}
-#line 1370 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1393 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 17: /* VarDef: T_ID  */
-#line 143 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 147 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
               {
 			(yyval.node) = ast_node::New(var_id_attr{(yyvsp[0].var_id).id, (yyvsp[0].var_id).lineno});
 			free((yyvsp[0].var_id).id);
 		}
-#line 1379 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1402 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 18: /* VarDef: T_ID T_ASSIGN Expr  */
-#line 147 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 151 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                              {
 			ast_node * idNode = ast_node::New(var_id_attr{(yyvsp[-2].var_id).id, (yyvsp[-2].var_id).lineno});
 			free((yyvsp[-2].var_id).id);
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_ASSIGN, idNode, (yyvsp[0].node));
 		}
-#line 1389 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1412 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 19: /* VarDef: T_ID DimList  */
-#line 152 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 156 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                        {
 			ast_node * idNode = ast_node::New(var_id_attr{(yyvsp[-1].var_id).id, (yyvsp[-1].var_id).lineno});
 			free((yyvsp[-1].var_id).id);
@@ -1400,83 +1423,83 @@ yyreduce:
 			(yyvsp[0].node)->sons.clear();
 			ast_node::Delete((yyvsp[0].node));
 		}
-#line 1404 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1427 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 20: /* DimList: T_L_BRACKET Expr T_R_BRACKET  */
-#line 164 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 168 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                        {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_ARRAY_DIMS, (yyvsp[-1].node));
 		}
-#line 1412 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1435 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 21: /* DimList: DimList T_L_BRACKET Expr T_R_BRACKET  */
-#line 167 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 171 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                                {
 			(yyval.node) = (yyvsp[-3].node)->insert_son_node((yyvsp[-1].node));
 		}
-#line 1420 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1443 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 22: /* BasicType: T_INT  */
-#line 172 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 176 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                  {
 			(yyval.type) = (yyvsp[0].type);
 		}
-#line 1428 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1451 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 23: /* BasicType: T_VOID  */
-#line 175 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 179 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                  {
 			(yyval.type) = (yyvsp[0].type);
 		}
-#line 1436 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1459 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 24: /* Statement: T_RETURN Expr T_SEMICOLON  */
-#line 180 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 184 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                       {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_RETURN, (yyvsp[-1].node));
 		}
-#line 1444 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1467 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 25: /* Statement: LVal T_ASSIGN Expr T_SEMICOLON  */
-#line 183 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 187 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                          {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_ASSIGN, (yyvsp[-3].node), (yyvsp[-1].node));
 		}
-#line 1452 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1475 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 26: /* Statement: Block  */
-#line 186 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 190 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                 {
 			(yyval.node) = (yyvsp[0].node);
 		}
-#line 1460 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1483 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 27: /* Statement: Expr T_SEMICOLON  */
-#line 189 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 193 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                            {
 			(yyval.node) = (yyvsp[-1].node);
 		}
-#line 1468 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1491 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 28: /* Statement: T_SEMICOLON  */
-#line 192 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 196 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                       {
 			(yyval.node) = nullptr;
 		}
-#line 1476 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1499 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 29: /* Statement: T_IF T_L_PAREN Expr T_R_PAREN Statement  */
-#line 196 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 200 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                                   {
 			ast_node * cond = (yyvsp[-2].node);
 			ast_node * trueStmt = (yyvsp[0].node);
@@ -1490,11 +1513,11 @@ yyreduce:
 			ifNode->insert_son_node(falseStmt);
 			(yyval.node) = ifNode;
 		}
-#line 1494 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1517 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 30: /* Statement: T_IF T_L_PAREN Expr T_R_PAREN Statement T_ELSE Statement  */
-#line 210 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 214 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                                                    {
 			ast_node * cond = (yyvsp[-4].node);
 			ast_node * trueStmt = (yyvsp[-2].node);
@@ -1511,11 +1534,11 @@ yyreduce:
 			ifNode->insert_son_node(falseStmt);
 			(yyval.node) = ifNode;
 		}
-#line 1515 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1538 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 31: /* Statement: T_WHILE T_L_PAREN Expr T_R_PAREN Statement  */
-#line 227 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 231 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                                      {
 			ast_node * body = (yyvsp[0].node);
 			if (!body) {
@@ -1526,281 +1549,323 @@ yyreduce:
 			whileNode->insert_son_node(body);
 			(yyval.node) = whileNode;
 		}
-#line 1530 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1553 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 32: /* Statement: T_BREAK T_SEMICOLON  */
-#line 238 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 242 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                               {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_BREAK);
 		}
-#line 1538 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1561 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
   case 33: /* Statement: T_CONTINUE T_SEMICOLON  */
-#line 242 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 246 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                  {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_CONTINUE);
 		}
-#line 1546 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1569 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 34: /* Expr: LorExp  */
-#line 248 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 34: /* Statement: T_FOR T_L_PAREN ForInit T_SEMICOLON ForCond T_SEMICOLON ForStep T_R_PAREN Statement  */
+#line 250 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+                                                                                              {
+			ast_node * body = (yyvsp[0].node);
+			if (!body) {
+				body = ast_node::New(ast_operator_type::AST_OP_BLOCK);
+			}
+			// For: init/cond/step may be null; insert manually to preserve positions
+			ast_node * forNode = new ast_node(ast_operator_type::AST_OP_FOR);
+			forNode->sons.push_back((yyvsp[-6].node) ? (yyvsp[-6].node) : ast_node::New(ast_operator_type::AST_OP_BLOCK));
+			forNode->sons.push_back((yyvsp[-4].node)); /* cond may be null */
+			forNode->sons.push_back((yyvsp[-2].node) ? (yyvsp[-2].node) : ast_node::New(ast_operator_type::AST_OP_BLOCK));
+			forNode->sons.push_back(body);
+			(yyval.node) = forNode;
+		}
+#line 1587 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+    break;
+
+  case 35: /* Expr: LorExp  */
+#line 266 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
               {
 			(yyval.node) = (yyvsp[0].node);
 		}
-#line 1554 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1595 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 35: /* LorExp: LandExp  */
-#line 253 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 36: /* LorExp: LandExp  */
+#line 271 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                  {
 			(yyval.node) = (yyvsp[0].node);
 		}
-#line 1562 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1603 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 36: /* LorExp: LorExp T_LOR LandExp  */
-#line 256 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 37: /* LorExp: LorExp T_LOR LandExp  */
+#line 274 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_LOR, (yyvsp[-2].node), (yyvsp[0].node));
 		}
-#line 1570 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1611 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 37: /* LandExp: EqExp  */
-#line 261 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 38: /* LandExp: EqExp  */
+#line 279 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                 {
 			(yyval.node) = (yyvsp[0].node);
 		}
-#line 1578 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1619 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 38: /* LandExp: LandExp T_LAND EqExp  */
-#line 264 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 39: /* LandExp: LandExp T_LAND EqExp  */
+#line 282 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_LAND, (yyvsp[-2].node), (yyvsp[0].node));
 		}
-#line 1586 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1627 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 39: /* EqExp: RelExp  */
-#line 269 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 40: /* EqExp: RelExp  */
+#line 287 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                {
 			(yyval.node) = (yyvsp[0].node);
 		}
-#line 1594 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1635 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 40: /* EqExp: EqExp T_EQ RelExp  */
-#line 272 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 41: /* EqExp: EqExp T_EQ RelExp  */
+#line 290 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                             {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_EQ, (yyvsp[-2].node), (yyvsp[0].node));
 		}
-#line 1602 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1643 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 41: /* EqExp: EqExp T_NE RelExp  */
-#line 275 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 42: /* EqExp: EqExp T_NE RelExp  */
+#line 293 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                             {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_NE, (yyvsp[-2].node), (yyvsp[0].node));
 		}
-#line 1610 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1651 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 42: /* RelExp: AddExp  */
-#line 280 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 43: /* RelExp: AddExp  */
+#line 298 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                 {
 			(yyval.node) = (yyvsp[0].node);
 		}
-#line 1618 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1659 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 43: /* RelExp: RelExp T_LT AddExp  */
-#line 283 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 44: /* RelExp: RelExp T_LT AddExp  */
+#line 301 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                              {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_LT, (yyvsp[-2].node), (yyvsp[0].node));
 		}
-#line 1626 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1667 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 44: /* RelExp: RelExp T_GT AddExp  */
-#line 286 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 45: /* RelExp: RelExp T_GT AddExp  */
+#line 304 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                              {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_GT, (yyvsp[-2].node), (yyvsp[0].node));
 		}
-#line 1634 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1675 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 45: /* RelExp: RelExp T_LE AddExp  */
-#line 289 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 46: /* RelExp: RelExp T_LE AddExp  */
+#line 307 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                              {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_LE, (yyvsp[-2].node), (yyvsp[0].node));
 		}
-#line 1642 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1683 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 46: /* RelExp: RelExp T_GE AddExp  */
-#line 292 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 47: /* RelExp: RelExp T_GE AddExp  */
+#line 310 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                              {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_GE, (yyvsp[-2].node), (yyvsp[0].node));
 		}
-#line 1650 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1691 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 47: /* AddExp: MulExp  */
-#line 297 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 48: /* AddExp: MulExp  */
+#line 315 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                 {
 			(yyval.node) = (yyvsp[0].node);
 		}
-#line 1658 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1699 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 48: /* AddExp: AddExp T_ADD MulExp  */
-#line 300 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 49: /* AddExp: AddExp T_ADD MulExp  */
+#line 318 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                               {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_ADD, (yyvsp[-2].node), (yyvsp[0].node));
 		}
-#line 1666 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1707 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 49: /* AddExp: AddExp T_SUB MulExp  */
-#line 303 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 50: /* AddExp: AddExp T_SUB MulExp  */
+#line 321 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                               {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_SUB, (yyvsp[-2].node), (yyvsp[0].node));
 		}
-#line 1674 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1715 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 50: /* MulExp: UnaryExp  */
-#line 308 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 51: /* MulExp: UnaryExp  */
+#line 326 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                   {
 			(yyval.node) = (yyvsp[0].node);
 		}
-#line 1682 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1723 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 51: /* MulExp: MulExp T_MUL UnaryExp  */
-#line 311 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 52: /* MulExp: MulExp T_MUL UnaryExp  */
+#line 329 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                 {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_MUL, (yyvsp[-2].node), (yyvsp[0].node));
 		}
-#line 1690 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1731 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 52: /* MulExp: MulExp T_DIV UnaryExp  */
-#line 314 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 53: /* MulExp: MulExp T_DIV UnaryExp  */
+#line 332 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                 {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_DIV, (yyvsp[-2].node), (yyvsp[0].node));
 		}
-#line 1698 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1739 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 53: /* MulExp: MulExp T_MOD UnaryExp  */
-#line 317 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 54: /* MulExp: MulExp T_MOD UnaryExp  */
+#line 335 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                 {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_MOD, (yyvsp[-2].node), (yyvsp[0].node));
 		}
-#line 1706 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1747 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 54: /* UnaryExp: PrimaryExp  */
-#line 322 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 55: /* UnaryExp: PostfixExp  */
+#line 340 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                       {
 			(yyval.node) = (yyvsp[0].node);
 		}
-#line 1714 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1755 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 55: /* UnaryExp: T_ID T_L_PAREN T_R_PAREN  */
-#line 325 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 56: /* UnaryExp: T_ID T_L_PAREN T_R_PAREN  */
+#line 343 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                    {
 			ast_node * name_node = ast_node::New(std::string((yyvsp[-2].var_id).id), (yyvsp[-2].var_id).lineno);
 			free((yyvsp[-2].var_id).id);
 			ast_node * paramListNode = nullptr;
 			(yyval.node) = ast_node::create_func_call(name_node, paramListNode);
 		}
-#line 1725 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1766 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 56: /* UnaryExp: T_ID T_L_PAREN RealParamList T_R_PAREN  */
-#line 331 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 57: /* UnaryExp: T_ID T_L_PAREN RealParamList T_R_PAREN  */
+#line 349 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                                  {
 			ast_node * name_node = ast_node::New(std::string((yyvsp[-3].var_id).id), (yyvsp[-3].var_id).lineno);
 			free((yyvsp[-3].var_id).id);
 			ast_node * paramListNode = (yyvsp[-1].node);
 			(yyval.node) = ast_node::create_func_call(name_node, paramListNode);
 		}
-#line 1736 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1777 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 57: /* UnaryExp: T_ADD UnaryExp  */
-#line 337 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 58: /* UnaryExp: T_ADD UnaryExp  */
+#line 355 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                            {
 			(yyval.node) = (yyvsp[0].node);
 		}
-#line 1744 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1785 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 58: /* UnaryExp: T_SUB UnaryExp  */
-#line 340 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 59: /* UnaryExp: T_SUB UnaryExp  */
+#line 358 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                            {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_NEG, (yyvsp[0].node));
 		}
-#line 1752 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1793 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 59: /* UnaryExp: T_LNOT UnaryExp  */
-#line 343 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 60: /* UnaryExp: T_LNOT UnaryExp  */
+#line 361 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                           {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_LNOT, (yyvsp[0].node));
 		}
-#line 1760 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1801 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 60: /* PrimaryExp: T_L_PAREN Expr T_R_PAREN  */
-#line 348 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 61: /* PostfixExp: PrimaryExp  */
+#line 366 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+                                {
+			(yyval.node) = (yyvsp[0].node);
+		}
+#line 1809 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+    break;
+
+  case 62: /* PostfixExp: LVal T_INC  */
+#line 369 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+                     {
+			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_INC, (yyvsp[-1].node));
+		}
+#line 1817 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+    break;
+
+  case 63: /* PostfixExp: LVal T_DEC  */
+#line 372 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+                     {
+			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_DEC, (yyvsp[-1].node));
+		}
+#line 1825 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+    break;
+
+  case 64: /* PrimaryExp: T_L_PAREN Expr T_R_PAREN  */
+#line 377 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                        {
 			(yyval.node) = (yyvsp[-1].node);
 		}
-#line 1768 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1833 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 61: /* PrimaryExp: T_DIGIT  */
-#line 351 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 65: /* PrimaryExp: T_DIGIT  */
+#line 380 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                   {
 			(yyval.node) = ast_node::New((yyvsp[0].integer_num));
 		}
-#line 1776 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1841 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 62: /* PrimaryExp: LVal  */
-#line 354 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 66: /* PrimaryExp: LVal  */
+#line 383 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                 {
 			(yyval.node) = (yyvsp[0].node);
 		}
-#line 1784 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1849 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 63: /* RealParamList: Expr  */
-#line 359 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 67: /* RealParamList: Expr  */
+#line 388 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                      {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_FUNC_REAL_PARAMS, (yyvsp[0].node));
 		}
-#line 1792 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1857 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 64: /* RealParamList: RealParamList T_COMMA Expr  */
-#line 362 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 68: /* RealParamList: RealParamList T_COMMA Expr  */
+#line 391 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                      {
 			(yyval.node) = (yyvsp[-2].node)->insert_son_node((yyvsp[0].node));
 		}
-#line 1800 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1865 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 65: /* FormalParamList: BasicType T_ID  */
-#line 367 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 69: /* FormalParamList: BasicType T_ID  */
+#line 396 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                  {
 			ast_node * paramNode = new ast_node(ast_operator_type::AST_OP_FUNC_FORMAL_PARAM);
 			paramNode->type = ast_node::typeAttr2Type((yyvsp[-1].type));
@@ -1808,11 +1873,11 @@ yyreduce:
 			free((yyvsp[0].var_id).id);
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_FUNC_FORMAL_PARAMS, paramNode);
 		}
-#line 1812 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1877 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 66: /* FormalParamList: BasicType T_ID ParamDimList  */
-#line 374 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 70: /* FormalParamList: BasicType T_ID ParamDimList  */
+#line 403 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                       {
 			ast_node * paramNode = new ast_node(ast_operator_type::AST_OP_FUNC_FORMAL_PARAM);
 			Type * baseType = ast_node::typeAttr2Type((yyvsp[-2].type));
@@ -1831,11 +1896,11 @@ yyreduce:
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_FUNC_FORMAL_PARAMS, paramNode);
 			ast_node::Delete((yyvsp[0].node));
 		}
-#line 1835 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1900 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 67: /* FormalParamList: FormalParamList T_COMMA BasicType T_ID  */
-#line 392 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 71: /* FormalParamList: FormalParamList T_COMMA BasicType T_ID  */
+#line 421 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                                  {
 			ast_node * paramNode = new ast_node(ast_operator_type::AST_OP_FUNC_FORMAL_PARAM);
 			paramNode->type = ast_node::typeAttr2Type((yyvsp[-1].type));
@@ -1843,11 +1908,11 @@ yyreduce:
 			free((yyvsp[0].var_id).id);
 			(yyval.node) = (yyvsp[-3].node)->insert_son_node(paramNode);
 		}
-#line 1847 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1912 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 68: /* FormalParamList: FormalParamList T_COMMA BasicType T_ID ParamDimList  */
-#line 399 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 72: /* FormalParamList: FormalParamList T_COMMA BasicType T_ID ParamDimList  */
+#line 428 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                                               {
 			ast_node * paramNode = new ast_node(ast_operator_type::AST_OP_FUNC_FORMAL_PARAM);
 			Type * baseType = ast_node::typeAttr2Type((yyvsp[-2].type));
@@ -1866,71 +1931,143 @@ yyreduce:
 			(yyval.node) = (yyvsp[-4].node)->insert_son_node(paramNode);
 			ast_node::Delete((yyvsp[0].node));
 		}
-#line 1870 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1935 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 69: /* LVal: T_ID  */
-#line 419 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 73: /* LVal: T_ID  */
+#line 448 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
             {
 			(yyval.node) = ast_node::New((yyvsp[0].var_id));
 			free((yyvsp[0].var_id).id);
 		}
-#line 1879 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1944 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 70: /* LVal: T_ID SubscriptList  */
-#line 423 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 74: /* LVal: T_ID SubscriptList  */
+#line 452 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                              {
 			ast_node * nameNode = ast_node::New(var_id_attr{(yyvsp[-1].var_id).id, (yyvsp[-1].var_id).lineno});
 			free((yyvsp[-1].var_id).id);
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_ARRAY_ACCESS, nameNode, (yyvsp[0].node));
 		}
-#line 1889 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1954 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 71: /* SubscriptList: T_L_BRACKET Expr T_R_BRACKET  */
-#line 430 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 75: /* SubscriptList: T_L_BRACKET Expr T_R_BRACKET  */
+#line 459 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                              {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_ARRAY_DIMS, (yyvsp[-1].node));
 		}
-#line 1897 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1962 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 72: /* SubscriptList: SubscriptList T_L_BRACKET Expr T_R_BRACKET  */
-#line 433 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 76: /* SubscriptList: SubscriptList T_L_BRACKET Expr T_R_BRACKET  */
+#line 462 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                                      {
 			(yyval.node) = (yyvsp[-3].node)->insert_son_node((yyvsp[-1].node));
 		}
-#line 1905 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1970 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 73: /* ParamDimList: T_L_BRACKET T_R_BRACKET  */
-#line 438 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 77: /* ParamDimList: T_L_BRACKET T_R_BRACKET  */
+#line 467 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                        {
 			ast_node * zeroNode = new ast_node(digit_int_attr{0, 0});
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_ARRAY_DIMS, zeroNode);
 		}
-#line 1914 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1979 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 74: /* ParamDimList: T_L_BRACKET Expr T_R_BRACKET  */
-#line 442 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 78: /* ParamDimList: T_L_BRACKET Expr T_R_BRACKET  */
+#line 471 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                        {
 			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_ARRAY_DIMS, (yyvsp[-1].node));
 		}
-#line 1922 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1987 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
-  case 75: /* ParamDimList: ParamDimList T_L_BRACKET Expr T_R_BRACKET  */
-#line 445 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+  case 79: /* ParamDimList: ParamDimList T_L_BRACKET Expr T_R_BRACKET  */
+#line 474 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
                                                     {
 			(yyval.node) = (yyvsp[-3].node)->insert_son_node((yyvsp[-1].node));
 		}
-#line 1930 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 1995 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+    break;
+
+  case 80: /* ForInit: %empty  */
+#line 479 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+                              {
+			(yyval.node) = nullptr;
+		}
+#line 2003 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+    break;
+
+  case 81: /* ForInit: VarDeclExpr  */
+#line 482 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+                      {
+			(yyval.node) = (yyvsp[0].node);
+		}
+#line 2011 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+    break;
+
+  case 82: /* ForInit: LVal T_ASSIGN Expr  */
+#line 485 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+                             {
+			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_ASSIGN, (yyvsp[-2].node), (yyvsp[0].node));
+		}
+#line 2019 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+    break;
+
+  case 83: /* ForCond: %empty  */
+#line 490 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+                              {
+			(yyval.node) = nullptr;
+		}
+#line 2027 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+    break;
+
+  case 84: /* ForCond: Expr  */
+#line 493 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+               {
+			(yyval.node) = (yyvsp[0].node);
+		}
+#line 2035 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+    break;
+
+  case 85: /* ForStep: %empty  */
+#line 498 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+                              {
+			(yyval.node) = nullptr;
+		}
+#line 2043 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+    break;
+
+  case 86: /* ForStep: LVal T_ASSIGN Expr  */
+#line 501 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+                             {
+			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_ASSIGN, (yyvsp[-2].node), (yyvsp[0].node));
+		}
+#line 2051 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+    break;
+
+  case 87: /* ForStep: LVal T_INC  */
+#line 504 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+                     {
+			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_INC, (yyvsp[-1].node));
+		}
+#line 2059 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+    break;
+
+  case 88: /* ForStep: LVal T_DEC  */
+#line 507 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+                     {
+			(yyval.node) = ast_node::New(ast_operator_type::AST_OP_DEC, (yyvsp[-1].node));
+		}
+#line 2067 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
     break;
 
 
-#line 1934 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
+#line 2071 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCBison.cpp"
 
       default: break;
     }
@@ -2123,7 +2260,7 @@ yyreturnlab:
   return yyresult;
 }
 
-#line 450 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
+#line 512 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.y"
 
 
 void yyerror(char * msg)

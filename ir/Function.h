@@ -24,6 +24,7 @@
 #include "LocalVariable.h"
 #include "MemVariable.h"
 #include "IRCode.h"
+#include "CFG.h"
 
 ///
 /// @brief 描述函数信息的类，是全局静态存储，其Value的类型为FunctionType
@@ -170,6 +171,13 @@ public:
 	///
 	void realArgCountReset();
 
+	/// @brief 构建控制流图
+	void buildCFG();
+
+	/// @brief 获取控制流图
+	/// @return CFG指针
+	CFG * getCFG();
+
 private:
 	///
 	/// @brief 函数的返回值类型，有点冗余，可删除，直接从type中取得即可
@@ -250,4 +258,9 @@ private:
 	/// @brief 累计的实参个数，用于ARG指令的统计
 	///
 	int32_t realArgCount = 0;
+
+	///
+	/// @brief 控制流图
+	///
+	CFG * cfg = nullptr;
 };

@@ -28,6 +28,7 @@
 #include "IRGenerator.h"
 #include "RecursiveDescentExecutor.h"
 #include "Module.h"
+#include "CFG.h"
 
 ///
 /// @brief 是否显示帮助信息
@@ -53,6 +54,9 @@ static bool gShowASM = false;
 /// @brief 输出中间IR，含汇编或者自定义IR等，默认输出线性IR
 ///
 static bool gShowSymbol = false;
+
+/// @brief 显示控制流图CFG
+static bool gShowCFG = false;
 
 ///
 /// @brief 前端分析器，默认选Flex和Bison
@@ -97,6 +101,7 @@ static struct option long_options[] = {
 	{"optimize", required_argument, nullptr, 'O'},
 	{"target", required_argument, nullptr, 't'},
 	{"asmir", no_argument, nullptr, 'c'},
+	{"cfg", no_argument, nullptr, 'C'},
 	{nullptr, 0, nullptr, 0}};
 
 /// @brief 显示帮助
@@ -116,6 +121,7 @@ static void showHelp(const std::string & exeName)
 	std::cout << "  -O, --optimize=LEVEL       Set optimization level\n";
 	std::cout << "  -t, --target=CPU           Specify target CPU architecture\n";
 	std::cout << "  -c, --asmir                Show IR instructions as comments in assembly output\n";
+	std::cout << "  -C, --cfg                  Output control flow graph (CFG) as image\n";
 }
 
 /// @brief 参数解析与有效性检查
@@ -134,7 +140,7 @@ static int ArgsAnalysis(int argc, char * argv[])
 	// -O要求必须带有附加整数，指明优化的级别
 	// -t要求必须带有目标CPU，指明目标CPU的汇编
 	// -c选项在输出汇编时有效，附带输出IR指令内容
-	const char options[] = "ho:STIADO:t:c";
+	const char options[] = "ho:STIADO:t:cC";
 	int option_index = 0;
 
 	opterr = 1;
@@ -180,6 +186,9 @@ lb_check:
 				break;
 			case 'c':
 				gAsmAlsoShowIR = true;
+				break;
+			case 'C':
+				gShowCFG = true;
 				break;
 			default:
 				return -1;
@@ -313,7 +322,9 @@ static int compile(std::string inputFile, std::string outputFile)
 			break;
 		}
 
-		// 输出线性中间IR、计算器模拟解释执行、输出汇编指令
+
+
+		// 要使得汇编能输出IR指令作为注释、计算器模拟解释执行、输出汇编指令
 		// 都需要遍历AST转换成线性IR指令
 
 		// 符号表，保存所有的变量以及函数等信息
@@ -344,6 +355,26 @@ static int compile(std::string inputFile, std::string outputFile)
 			// 设置返回结果：正常
 			result = 0;
 
+			break;
+		}
+
+		// 输出控制流图CFG
+		if (gShowCFG) {
+			for (auto * func : module->getFunctionList()) {
+				if (!func->isBuiltin()) {
+					func->buildCFG();
+					func->getCFG()->optimize();
+
+					std::string cfgFile = outputFile;
+					if (outputFile == "output.s" || outputFile == "output.ir" || outputFile == "output.png") {
+						cfgFile = func->getName() + ".cfg.png";
+					}
+					func->getCFG()->outputGraph(cfgFile);
+					minic_log(LOG_INFO, "CFG output to %s", cfgFile.c_str());
+				}
+			}
+
+			result = 0;
 			break;
 		}
 

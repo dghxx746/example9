@@ -374,8 +374,8 @@ static void yynoreturn yy_fatal_error ( const char* msg  );
 	(yy_hold_char) = *yy_cp; \
 	*yy_cp = '\0'; \
 	(yy_c_buf_p) = yy_cp;
-#define YY_NUM_RULES 41
-#define YY_END_OF_BUFFER 42
+#define YY_NUM_RULES 44
+#define YY_END_OF_BUFFER 45
 /* This struct is not used in this scanner,
    but its presence is necessary. */
 struct yy_trans_info
@@ -383,17 +383,19 @@ struct yy_trans_info
 	flex_int32_t yy_verify;
 	flex_int32_t yy_nxt;
 	};
-static const flex_int16_t yy_accept[88] =
+static const flex_int16_t yy_accept[93] =
     {   0,
-        0,    0,   42,   40,   38,   39,   39,   17,   23,   40,
-        1,    2,   21,   19,    8,   20,   22,   26,   26,    7,
-       15,   18,   16,   35,    5,    6,   35,   35,   35,   35,
-       35,   35,   35,    3,   40,    4,   38,   39,   12,   13,
-        0,   36,   25,    0,   26,    9,   11,   10,   35,   35,
-       35,   35,   35,   30,   35,   35,   35,   35,   14,    0,
-        0,   36,   24,   35,   35,   35,   27,   35,   35,   35,
-        0,   37,   35,   35,   31,   35,   28,   35,   33,   35,
-       35,   32,   35,   29,   35,   34,    0
+        0,    0,   45,   43,   41,   42,   42,   19,   25,   43,
+        1,    2,   23,   21,    8,   22,   24,   28,   28,    7,
+       17,   20,   18,   38,    5,    6,   38,   38,   38,   38,
+       38,   38,   38,   38,    3,   43,    4,   41,   42,   12,
+       13,   15,   16,    0,   39,   27,    0,   28,    9,   11,
+       10,   38,   38,   38,   38,   38,   38,   32,   38,   38,
+       38,   38,   14,    0,    0,   39,   26,   38,   38,   38,
+       35,   29,   38,   38,   38,    0,   40,   38,   38,   33,
+       38,   30,   38,   36,   38,   38,   34,   38,   31,   38,
+       37,    0
+
     } ;
 
 static const YY_CHAR yy_ec[256] =
@@ -437,104 +439,106 @@ static const YY_CHAR yy_meta[48] =
         4,    4,    4,    4,    1,    1,    1
     } ;
 
-static const flex_int16_t yy_base[93] =
+static const flex_int16_t yy_base[98] =
     {   0,
-        0,    0,  200,  201,  197,   45,   47,  174,  201,  177,
-      201,  201,  201,  201,  201,  201,   42,   38,   42,  201,
-      163,  123,  110,   48,  201,  201,   51,   54,   57,   62,
-       44,   23,   50,  201,   83,  201,  113,   81,  201,  201,
-      102,    0,   73,    0,   80,  201,  201,  201,    0,   54,
-       69,   66,   70,   72,   76,   79,   87,   91,  201,   95,
-      104,    0,    0,   95,   94,  102,  104,  105,  108,  112,
-      136,  201,  119,  121,  120,  127,  128,  130,  131,  137,
-      138,  139,  140,  141,  148,  149,  201,  184,  188,  192,
-       77,  194
+        0,    0,  211,  212,  208,   45,   47,  189,  212,  201,
+      212,  212,  212,  196,  212,  189,   42,   38,   42,  212,
+      171,  149,  147,   48,  212,  212,   51,   54,   57,   60,
+       63,   50,   23,   51,  212,  103,  212,  136,   82,  212,
+      212,  212,  212,  110,    0,   81,    0,   86,  212,  212,
+      212,    0,   57,   73,   74,   75,   77,   76,   85,   86,
+       87,   96,  212,   89,  115,    0,    0,  104,  102,  113,
+      100,  103,  110,  116,  119,  144,  212,  125,  127,  131,
+      133,  134,  142,  143,  144,  145,  146,  152,  153,  155,
+      156,  212,  192,  196,  200,   88,  202
 
     } ;
 
-static const flex_int16_t yy_def[93] =
+static const flex_int16_t yy_def[98] =
     {   0,
-       87,    1,   87,   87,   87,   87,   87,   87,   87,   87,
-       87,   87,   87,   87,   87,   87,   87,   87,   87,   87,
-       87,   87,   87,   88,   87,   87,   88,   88,   88,   88,
-       30,   30,   30,   87,   87,   87,   87,   87,   87,   87,
-       89,   90,   87,   91,   87,   87,   87,   87,   92,   30,
-       30,   30,   30,   30,   30,   30,   30,   30,   87,   89,
-       89,   90,   91,   30,   30,   30,   30,   30,   30,   30,
-       89,   87,   30,   30,   30,   30,   30,   30,   30,   30,
-       30,   30,   30,   30,   30,   30,    0,   87,   87,   87,
-       87,   87
+       92,    1,   92,   92,   92,   92,   92,   92,   92,   92,
+       92,   92,   92,   92,   92,   92,   92,   92,   92,   92,
+       92,   92,   92,   93,   92,   92,   93,   93,   93,   93,
+       93,   31,   31,   31,   92,   92,   92,   92,   92,   92,
+       92,   92,   92,   94,   95,   92,   96,   92,   92,   92,
+       92,   97,   31,   31,   31,   31,   31,   31,   31,   31,
+       31,   31,   92,   94,   94,   95,   96,   31,   31,   31,
+       31,   31,   31,   31,   31,   94,   92,   31,   31,   31,
+       31,   31,   31,   31,   31,   31,   31,   31,   31,   31,
+       31,    0,   92,   92,   92,   92,   92
 
     } ;
 
-static const flex_int16_t yy_nxt[249] =
+static const flex_int16_t yy_nxt[260] =
     {   0,
         4,    5,    6,    7,    8,    9,   10,   11,   12,   13,
        14,   15,   16,   17,   18,   19,   19,   20,   21,   22,
        23,   24,   24,   24,   25,   26,   24,   27,   28,   24,
-       29,   24,   24,   30,   24,   24,   24,   24,   31,   24,
-       24,   24,   32,   33,   34,   35,   36,   38,   38,   38,
-       38,   41,   43,   43,   50,   42,   45,   45,   45,   50,
-       57,   44,   49,   49,   49,   49,   49,   49,   49,   49,
-       49,   49,   49,   49,   56,   50,   49,   49,   49,   63,
-       50,   50,   58,   38,   38,   50,   50,   43,   43,   51,
-       50,   52,   53,   54,   45,   45,   45,   50,   55,   64,
+       29,   30,   24,   31,   24,   24,   24,   24,   32,   24,
+       24,   24,   33,   34,   35,   36,   37,   39,   39,   39,
+       39,   44,   46,   46,   53,   45,   48,   48,   48,   53,
+       61,   47,   52,   52,   52,   52,   52,   52,   52,   52,
+       52,   52,   52,   52,   52,   52,   52,   52,   52,   52,
+       60,   53,   53,   62,   39,   39,   53,   53,   53,   54,
+       67,   55,   56,   53,   58,   46,   46,   57,   65,   59,
 
-       50,   50,   65,   50,   61,   50,   50,   50,   50,   66,
-       50,   61,   50,   71,   37,   50,   67,   72,   50,   68,
-       69,   73,   50,   50,   70,   50,   50,   50,   59,   48,
-       50,   50,   75,   50,   74,   50,   50,   77,   50,   50,
-       50,   50,   47,   50,   50,   71,   76,   78,   50,   87,
-       50,   50,   50,   79,   80,   50,   50,   50,   50,   50,
-       82,   50,   50,   50,   50,   81,   50,   50,   50,   50,
-       50,   50,   50,   83,   84,   50,   50,   50,   86,   50,
-       50,   85,   46,   40,   50,   50,   50,   50,   60,   60,
-       60,   60,   62,   39,   62,   62,   49,   49,   37,   87,
+       48,   48,   48,   68,   53,   53,   53,   53,   53,   53,
+       69,   53,   53,   53,   70,   71,   53,   53,   53,   65,
+       74,   53,   53,   53,   76,   72,   73,   53,   77,   75,
+       78,   53,   53,   53,   53,   53,   53,   38,   53,   53,
+       53,   53,   79,   80,   53,   82,   53,   53,   63,   53,
+       53,   81,   53,   76,   83,   53,   53,   92,   53,   84,
+       85,   53,   53,   53,   53,   53,   51,   53,   50,   53,
+       53,   86,   87,   53,   53,   53,   53,   53,   53,   53,
+       88,   89,   53,   53,   53,   91,   53,   53,   53,   53,
+       49,   53,   53,   90,   53,   53,   64,   64,   64,   64,
 
-        3,   87,   87,   87,   87,   87,   87,   87,   87,   87,
-       87,   87,   87,   87,   87,   87,   87,   87,   87,   87,
-       87,   87,   87,   87,   87,   87,   87,   87,   87,   87,
-       87,   87,   87,   87,   87,   87,   87,   87,   87,   87,
-       87,   87,   87,   87,   87,   87,   87,   87
+       66,   43,   66,   66,   52,   52,   42,   41,   40,   38,
+       92,    3,   92,   92,   92,   92,   92,   92,   92,   92,
+       92,   92,   92,   92,   92,   92,   92,   92,   92,   92,
+       92,   92,   92,   92,   92,   92,   92,   92,   92,   92,
+       92,   92,   92,   92,   92,   92,   92,   92,   92,   92,
+       92,   92,   92,   92,   92,   92,   92,   92,   92
     } ;
 
-static const flex_int16_t yy_chk[249] =
+static const flex_int16_t yy_chk[260] =
     {   0,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    1,    1,    1,
         1,    1,    1,    1,    1,    1,    1,    6,    6,    7,
-        7,   17,   18,   18,   32,   17,   19,   19,   19,   32,
-       32,   18,   24,   24,   24,   27,   27,   27,   28,   28,
-       28,   29,   29,   29,   31,   31,   30,   30,   30,   91,
-       31,   33,   33,   38,   38,   50,   33,   43,   43,   27,
-       50,   28,   29,   30,   45,   45,   45,   52,   30,   51,
+        7,   17,   18,   18,   33,   17,   19,   19,   19,   33,
+       33,   18,   24,   24,   24,   27,   27,   27,   28,   28,
+       28,   29,   29,   29,   30,   30,   30,   31,   31,   31,
+       32,   32,   34,   34,   39,   39,   32,   34,   53,   27,
+       96,   28,   29,   53,   31,   46,   46,   30,   64,   31,
 
-       51,   53,   52,   54,   60,   51,   53,   55,   54,   53,
-       56,   41,   55,   61,   37,   56,   55,   61,   57,   56,
-       57,   64,   58,   57,   58,   65,   64,   58,   35,   23,
-       65,   64,   66,   66,   65,   67,   68,   69,   66,   69,
-       67,   68,   22,   70,   69,   71,   68,   70,   70,   71,
-       73,   75,   74,   73,   74,   73,   75,   74,   76,   77,
-       78,   78,   79,   76,   77,   76,   78,   79,   80,   81,
-       82,   83,   84,   80,   81,   82,   83,   84,   85,   85,
-       86,   83,   21,   10,   85,   86,   88,   88,   89,   89,
-       89,   89,   90,    8,   90,   90,   92,   92,    5,    3,
+       48,   48,   48,   54,   54,   55,   56,   58,   57,   54,
+       55,   56,   58,   57,   56,   57,   59,   60,   61,   44,
+       61,   59,   60,   61,   65,   59,   60,   62,   65,   62,
+       68,   71,   62,   69,   72,   68,   71,   38,   69,   72,
+       68,   73,   69,   70,   70,   74,   73,   74,   36,   70,
+       75,   73,   74,   76,   75,   75,   78,   76,   79,   78,
+       79,   78,   80,   79,   81,   82,   23,   80,   22,   81,
+       82,   81,   83,   83,   84,   85,   86,   87,   83,   84,
+       85,   86,   87,   88,   89,   90,   90,   91,   88,   89,
+       21,   90,   91,   88,   93,   93,   94,   94,   94,   94,
 
-       87,   87,   87,   87,   87,   87,   87,   87,   87,   87,
-       87,   87,   87,   87,   87,   87,   87,   87,   87,   87,
-       87,   87,   87,   87,   87,   87,   87,   87,   87,   87,
-       87,   87,   87,   87,   87,   87,   87,   87,   87,   87,
-       87,   87,   87,   87,   87,   87,   87,   87
+       95,   16,   95,   95,   97,   97,   14,   10,    8,    5,
+        3,   92,   92,   92,   92,   92,   92,   92,   92,   92,
+       92,   92,   92,   92,   92,   92,   92,   92,   92,   92,
+       92,   92,   92,   92,   92,   92,   92,   92,   92,   92,
+       92,   92,   92,   92,   92,   92,   92,   92,   92,   92,
+       92,   92,   92,   92,   92,   92,   92,   92,   92
     } ;
 
 /* Table of booleans, true if rule could match eol. */
-static const flex_int32_t yy_rule_can_match_eol[42] =
+static const flex_int32_t yy_rule_can_match_eol[45] =
     {   0,
 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 
-    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 
-    0, 0,     };
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 
+    1, 0, 1, 0, 0,     };
 
 static yy_state_type yy_last_accepting_state;
 static char *yy_last_accepting_cpos;
@@ -563,7 +567,7 @@ char *yytext;
 #include "BisonParser.h"
 
 // 对于整数或浮点数，词法识别无符号数，对于负数，识别为求负运算符与无符号数，请注意。
-#line 567 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCFlex.cpp"
+#line 571 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCFlex.cpp"
 /* 使它不要添加默认的规则,这样输入无法被给定的规则完全匹配时，词法分析器可以报告一个错误 */
 /* 产生yywrap函数 */
 /* flex 生成的扫描器用全局变量yylineno 维护着输入文件的当前行编号 */
@@ -574,7 +578,7 @@ char *yytext;
 /* 不进行命令行交互，只能分析文件 */
 /* 辅助定义式或者宏，后面使用时带上大括号 */
 /* 正规式定义 */
-#line 578 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCFlex.cpp"
+#line 582 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCFlex.cpp"
 
 #define INITIAL 0
 
@@ -794,7 +798,7 @@ YY_DECL
 #line 39 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
 
 
-#line 798 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCFlex.cpp"
+#line 802 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCFlex.cpp"
 
 	while ( /*CONSTCOND*/1 )		/* loops until end-of-file is reached */
 		{
@@ -821,13 +825,13 @@ yy_match:
 			while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 				{
 				yy_current_state = (int) yy_def[yy_current_state];
-				if ( yy_current_state >= 88 )
+				if ( yy_current_state >= 93 )
 					yy_c = yy_meta[yy_c];
 				}
 			yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
 			++yy_cp;
 			}
-		while ( yy_current_state != 87 );
+		while ( yy_current_state != 92 );
 		yy_cp = (yy_last_accepting_cpos);
 		yy_current_state = (yy_last_accepting_state);
 
@@ -929,181 +933,196 @@ YY_RULE_SETUP
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
-#line 58 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
-{ return T_LT; }
+#line 57 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+{ return T_INC; }
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
-#line 59 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
-{ return T_GT; }
+#line 58 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+{ return T_DEC; }
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
 #line 60 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
-{ return T_LNOT; }
+{ return T_LT; }
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
-#line 62 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
-{ return T_ASSIGN; }
+#line 61 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+{ return T_GT; }
 	YY_BREAK
 case 19:
 YY_RULE_SETUP
-#line 63 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
-{ return T_ADD; }
+#line 62 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+{ return T_LNOT; }
 	YY_BREAK
 case 20:
 YY_RULE_SETUP
 #line 64 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
-{ return T_SUB; }
+{ return T_ASSIGN; }
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
 #line 65 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
-{ return T_MUL; }
+{ return T_ADD; }
 	YY_BREAK
 case 22:
 YY_RULE_SETUP
 #line 66 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
-{ return T_DIV; }
+{ return T_SUB; }
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
 #line 67 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
-{ return T_MOD; }
+{ return T_MUL; }
 	YY_BREAK
 case 24:
 YY_RULE_SETUP
+#line 68 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+{ return T_DIV; }
+	YY_BREAK
+case 25:
+YY_RULE_SETUP
 #line 69 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+{ return T_MOD; }
+	YY_BREAK
+case 26:
+YY_RULE_SETUP
+#line 71 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
 {
     yylval.integer_num.val = (uint32_t)strtoul(yytext, NULL, 16);
     yylval.integer_num.lineno = yylineno;
     return T_DIGIT;
 }
 	YY_BREAK
-case 25:
+case 27:
 YY_RULE_SETUP
-#line 75 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+#line 77 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
 {
     yylval.integer_num.val = (uint32_t)strtoul(yytext, NULL, 8);
     yylval.integer_num.lineno = yylineno;
     return T_DIGIT;
 }
 	YY_BREAK
-case 26:
+case 28:
 YY_RULE_SETUP
-#line 81 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+#line 83 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
 {
     yylval.integer_num.val = (uint32_t)strtol(yytext, (char **)NULL, 10);
     yylval.integer_num.lineno = yylineno;
     return T_DIGIT;
 }
 	YY_BREAK
-case 27:
+case 29:
 YY_RULE_SETUP
-#line 87 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+#line 89 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
 {
     yylval.type.type = BasicType::TYPE_INT;
     yylval.type.lineno = yylineno;
     return T_INT;
 }
 	YY_BREAK
-case 28:
+case 30:
 YY_RULE_SETUP
-#line 93 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+#line 95 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
 {
     yylval.type.type = BasicType::TYPE_VOID;
     yylval.type.lineno = yylineno;
     return T_VOID;
 }
 	YY_BREAK
-case 29:
-YY_RULE_SETUP
-#line 99 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
-{ return T_RETURN; }
-	YY_BREAK
-case 30:
-YY_RULE_SETUP
-#line 100 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
-{ return T_IF; }
-	YY_BREAK
 case 31:
 YY_RULE_SETUP
 #line 101 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
-{ return T_ELSE; }
+{ return T_RETURN; }
 	YY_BREAK
 case 32:
 YY_RULE_SETUP
 #line 102 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
-{ return T_WHILE; }
+{ return T_IF; }
 	YY_BREAK
 case 33:
 YY_RULE_SETUP
 #line 103 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
-{ return T_BREAK; }
+{ return T_ELSE; }
 	YY_BREAK
 case 34:
 YY_RULE_SETUP
 #line 104 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
-{ return T_CONTINUE; }
+{ return T_WHILE; }
 	YY_BREAK
 case 35:
 YY_RULE_SETUP
+#line 105 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+{ return T_FOR; }
+	YY_BREAK
+case 36:
+YY_RULE_SETUP
 #line 106 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+{ return T_BREAK; }
+	YY_BREAK
+case 37:
+YY_RULE_SETUP
+#line 107 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+{ return T_CONTINUE; }
+	YY_BREAK
+case 38:
+YY_RULE_SETUP
+#line 109 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
 {
     yylval.var_id.id = strdup(yytext);
     yylval.var_id.lineno = yylineno;
     return T_ID;
 }
 	YY_BREAK
-case 36:
+case 39:
 YY_RULE_SETUP
-#line 112 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+#line 115 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
 {
     /* 单行注释，忽略 */
     ;
 }
 	YY_BREAK
-case 37:
-/* rule 37 can match eol */
+case 40:
+/* rule 40 can match eol */
 YY_RULE_SETUP
-#line 117 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+#line 120 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
 {
     /* 多行注释，忽略 */
     ;
 }
 	YY_BREAK
-case 38:
+case 41:
 YY_RULE_SETUP
-#line 122 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+#line 125 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
 {
     /* 空白符号忽略 */
     ;
 }
 	YY_BREAK
-case 39:
-/* rule 39 can match eol */
+case 42:
+/* rule 42 can match eol */
 YY_RULE_SETUP
-#line 127 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+#line 130 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
 {
     /* 空白行忽略 */
     ;
 }
 	YY_BREAK
-case 40:
+case 43:
 YY_RULE_SETUP
-#line 132 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+#line 135 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
 {
     printf("Line %d: Invalid char %s\n", yylineno, yytext);
     return 257;
 }
 	YY_BREAK
-case 41:
+case 44:
 YY_RULE_SETUP
-#line 136 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+#line 139 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
 YY_FATAL_ERROR( "flex scanner jammed" );
 	YY_BREAK
-#line 1107 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCFlex.cpp"
+#line 1126 "/home/code/exp04-minic-expr/frontend/flexbison/autogenerated/MiniCFlex.cpp"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -1401,7 +1420,7 @@ static int yy_get_next_buffer (void)
 		while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 			{
 			yy_current_state = (int) yy_def[yy_current_state];
-			if ( yy_current_state >= 88 )
+			if ( yy_current_state >= 93 )
 				yy_c = yy_meta[yy_c];
 			}
 		yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
@@ -1429,11 +1448,11 @@ static int yy_get_next_buffer (void)
 	while ( yy_chk[yy_base[yy_current_state] + yy_c] != yy_current_state )
 		{
 		yy_current_state = (int) yy_def[yy_current_state];
-		if ( yy_current_state >= 88 )
+		if ( yy_current_state >= 93 )
 			yy_c = yy_meta[yy_c];
 		}
 	yy_current_state = yy_nxt[yy_base[yy_current_state] + yy_c];
-	yy_is_jam = (yy_current_state == 87);
+	yy_is_jam = (yy_current_state == 92);
 
 		return yy_is_jam ? 0 : yy_current_state;
 }
@@ -2121,6 +2140,6 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-#line 136 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
+#line 139 "/home/code/exp04-minic-expr/frontend/flexbison/MiniC.l"
 
 

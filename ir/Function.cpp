@@ -347,3 +347,20 @@ void Function::realArgCountReset()
 {
 	this->realArgCount = 0;
 }
+
+/// @brief 构建控制流图
+void Function::buildCFG()
+{
+	if (cfg) {
+		delete cfg;
+	}
+	cfg = new CFG(this);
+	cfg->buildFromLinearIR();
+}
+
+/// @brief 获取控制流图
+/// @return CFG指针
+CFG * Function::getCFG()
+{
+	return cfg;
+}

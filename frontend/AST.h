@@ -144,6 +144,15 @@ enum class ast_operator_type : int {
 	/// @brief continue 语句
 	AST_OP_CONTINUE,
 
+	/// @brief for循环
+	AST_OP_FOR,
+
+	/// @brief 后缀自增 i++
+	AST_OP_INC,
+
+	/// @brief 后缀自减 i--
+	AST_OP_DEC,
+
 	/// @brief 数组下标访问 a[i][j]
 	AST_OP_ARRAY_ACCESS,
 

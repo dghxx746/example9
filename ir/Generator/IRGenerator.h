@@ -79,8 +79,13 @@ protected:
 	/* 控制流 */
 	bool ir_if(ast_node * node);
 	bool ir_while(ast_node * node);
+	bool ir_for(ast_node * node);
 	bool ir_break(ast_node * node);
 	bool ir_continue(ast_node * node);
+
+	/* 自增自减 */
+	bool ir_inc(ast_node * node);
+	bool ir_dec(ast_node * node);
 
 	/* 数组 */
 	bool ir_array_dims(ast_node * node);

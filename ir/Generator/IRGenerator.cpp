@@ -99,8 +99,13 @@ IRGenerator::IRGenerator(ast_node * _root, Module * _module) : root(_root), modu
 	/* 控制流 */
 	ast2ir_handlers[ast_operator_type::AST_OP_IF] = &IRGenerator::ir_if;
 	ast2ir_handlers[ast_operator_type::AST_OP_WHILE] = &IRGenerator::ir_while;
+	ast2ir_handlers[ast_operator_type::AST_OP_FOR] = &IRGenerator::ir_for;
 	ast2ir_handlers[ast_operator_type::AST_OP_BREAK] = &IRGenerator::ir_break;
 	ast2ir_handlers[ast_operator_type::AST_OP_CONTINUE] = &IRGenerator::ir_continue;
+
+	/* 自增自减 */
+	ast2ir_handlers[ast_operator_type::AST_OP_INC] = &IRGenerator::ir_inc;
+	ast2ir_handlers[ast_operator_type::AST_OP_DEC] = &IRGenerator::ir_dec;
 
 	/* 数组 */
 	ast2ir_handlers[ast_operator_type::AST_OP_ARRAY_DIMS] = &IRGenerator::ir_array_dims;
@@ -1133,6 +1138,148 @@ bool IRGenerator::ir_continue(ast_node * node)
 	Function * currentFunc = module->getCurrentFunction();
 	node->blockInsts.addInst(new GotoInstruction(currentFunc, continueLabelStack.top()));
 
+	return true;
+}
+
+/// @brief for 循环
+/// AST结构：sons[0]=init, sons[1]=cond, sons[2]=step, sons[3]=body
+/// IR模式：init → goto condLbl → condLbl(cond) → bodyLbl(body) → step → goto condLbl → exitLbl
+bool IRGenerator::ir_for(ast_node * node)
+{
+	Function * currentFunc = module->getCurrentFunction();
+
+	ast_node * initNode = node->sons[0];  // may be nullptr
+	ast_node * condNode = node->sons[1];  // may be nullptr
+	ast_node * stepNode = node->sons[2];  // may be nullptr
+	ast_node * bodyNode = node->sons[3];
+
+	LabelInstruction * condLbl = newLabel();
+	LabelInstruction * bodyLbl = newLabel();
+	LabelInstruction * exitLbl = newLabel();
+
+	// for循环引入新作用域（变量声明的变量只在for内有效）
+	module->enterScope();
+
+	// break/continue标签压栈
+	breakLabelStack.push(exitLbl);
+	// continue跳到step（执行step后回到cond），没有step则跳到cond
+	LabelInstruction * continueLbl = stepNode ? newLabel() : condLbl;
+	continueLabelStack.push(continueLbl);
+
+	// 1. init（如果非空）
+	if (initNode) {
+		ast_node * initResult = ir_visit_ast_node(initNode);
+		if (!initResult) return false;
+		node->blockInsts.addInst(initResult->blockInsts);
+	}
+
+	// 2. 跳转到条件判断
+	node->blockInsts.addInst(new GotoInstruction(currentFunc, condLbl));
+
+	// 3. 条件判断标签
+	node->blockInsts.addInst(condLbl);
+
+	if (condNode) {
+		// 设置条件的真假出口
+		condNode->trueExitLabel = bodyLbl;
+		condNode->falseExitLabel = exitLbl;
+
+		ast_node * condResult = ir_visit_ast_node(condNode);
+		if (!condResult) return false;
+		node->blockInsts.addInst(condResult->blockInsts);
+
+		condNode->trueExitLabel = nullptr;
+		condNode->falseExitLabel = nullptr;
+	} else {
+		// 空条件：恒真，直接跳到body
+		node->blockInsts.addInst(new GotoInstruction(currentFunc, bodyLbl));
+	}
+
+	// 4. 循环体
+	node->blockInsts.addInst(bodyLbl);
+
+	ast_node * bodyResult = ir_visit_ast_node(bodyNode);
+	if (!bodyResult) return false;
+	node->blockInsts.addInst(bodyResult->blockInsts);
+
+	// 5. step（continue目标）和跳回
+	if (stepNode) {
+		node->blockInsts.addInst(continueLbl);
+
+		ast_node * stepResult = ir_visit_ast_node(stepNode);
+		if (!stepResult) return false;
+		node->blockInsts.addInst(stepResult->blockInsts);
+	}
+
+	// 跳回条件判断
+	node->blockInsts.addInst(new GotoInstruction(currentFunc, condLbl));
+
+	// 6. 出口标签
+	node->blockInsts.addInst(exitLbl);
+
+	// 弹出break/continue标签
+	breakLabelStack.pop();
+	continueLabelStack.pop();
+
+	// 退出作用域
+	module->leaveScope();
+
+	return true;
+}
+
+/// @brief 后缀自增 i++：先保存旧值，再 i = i + 1，表达式值为旧值
+bool IRGenerator::ir_inc(ast_node * node)
+{
+	ast_node * lval = ir_visit_ast_node(node->sons[0]);
+	if (!lval) return false;
+
+	Function * currentFunc = module->getCurrentFunction();
+
+	node->blockInsts.addInst(lval->blockInsts);
+
+	// 保存旧值到临时变量
+	Value * oldVal = module->newVarValue(IntegerType::getTypeInt());
+	node->blockInsts.addInst(new MoveInstruction(currentFunc, oldVal, lval->val));
+
+	// new_val = old + 1
+	BinaryInstruction * addInst = new BinaryInstruction(
+		currentFunc, IRInstOperator::IRINST_OP_ADD_I,
+		oldVal, module->newConstInt(1), IntegerType::getTypeInt());
+	node->blockInsts.addInst(addInst);
+
+	// i = new_val
+	node->blockInsts.addInst(new MoveInstruction(currentFunc, lval->val, addInst));
+
+	// 表达式值为旧值（后缀自增）
+	node->val = oldVal;
+	return true;
+}
+
+/// @brief 后缀自减 i--：先保存旧值，再 i = i - 1，表达式值为旧值
+bool IRGenerator::ir_dec(ast_node * node)
+{
+	ast_node * lval = ir_visit_ast_node(node->sons[0]);
+	if (!lval) return false;
+
+	Function * currentFunc = module->getCurrentFunction();
+
+	node->blockInsts.addInst(lval->blockInsts);
+
+	// 保存旧值到临时变量
+	Value * oldVal = module->newVarValue(IntegerType::getTypeInt());
+	node->blockInsts.addInst(new MoveInstruction(currentFunc, oldVal, lval->val));
+
+	// new_val = old - 1
+	BinaryInstruction * subInst = new BinaryInstruction(
+		currentFunc, IRInstOperator::IRINST_OP_SUB_I,
+		oldVal, module->newConstInt(1), IntegerType::getTypeInt());
+	node->blockInsts.addInst(subInst);
+
+	// i = new_val
+	node->blockInsts.addInst(new MoveInstruction(currentFunc, lval->val, subInst));
+
+	// 表达式值为旧值（后缀自减）
+	node->val = oldVal;
 	return true;
 }
 

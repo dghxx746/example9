@@ -54,6 +54,8 @@
 "!="        { return T_NE; }
 "&&"        { return T_LAND; }
 "||"        { return T_LOR; }
+"++"        { return T_INC; }
+"--"        { return T_DEC; }
 
 "<"         { return T_LT; }
 ">"         { return T_GT; }
@@ -100,6 +102,7 @@
 "if"        { return T_IF; }
 "else"      { return T_ELSE; }
 "while"     { return T_WHILE; }
+"for"       { return T_FOR; }
 "break"     { return T_BREAK; }
 "continue"  { return T_CONTINUE; }
 
